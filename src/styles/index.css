@@ -1,0 +1,21 @@
+/* EstateHub brand tokens (BRD section 11) */
+:root {
+  --color-navy: #142b4a;
+  --color-teal: #0e9f9a;
+  --color-gold: #d7a84b;
+  --color-bg: #f7f9fc;
+  --color-white: #ffffff;
+  --color-border: #e5e7eb;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.placeholder { max-width: 720px; margin: 15vh auto; padding: 0 20px; }
+.placeholder h1 { color: var(--color-navy); }
+.placeholder p { color: var(--color-muted); }
