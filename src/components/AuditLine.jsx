@@ -6,7 +6,8 @@ import { formatDateTime } from '../utils/format.js';
 // followed by the reason, if one was given.
 export default function AuditLine({ entry, showTarget = true }) {
   const { actor, actorRole, action, targetType, targetId, reason, metadata = {}, createdAt } = entry;
-  const who = actor?.name ?? 'Deleted user';
+  // actorRole 'system': done by EstateHub itself, e.g. the listing expiry job.
+  const who = actorRole === 'system' ? 'EstateHub' : (actor?.name ?? 'Deleted user');
   const role = label(ROLE_LABELS, actor?.role ?? actorRole);
 
   // On a listing's own History, the target is obvious, so "requested changes

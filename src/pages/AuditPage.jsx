@@ -9,7 +9,7 @@ import { ACTION_LABELS } from '../config/labels.js';
 // that staff could edit would prove nothing.
 const ACTION_FILTERS = [
   ['', 'Everything'],
-  ['property.', 'All listing decisions'],
+  ['property.', 'All listing changes'],
   ['user.', 'All user changes'],
   ...Object.entries(ACTION_LABELS).map(([value, text]) => [value, `… ${text}`]),
 ];

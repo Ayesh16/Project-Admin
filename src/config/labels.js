@@ -20,6 +20,7 @@ export const ROLE_LABELS = {
   support: 'Support',
   ops_admin: 'Operations admin',
   super_admin: 'Super admin',
+  system: 'automatic', // audit entries made by a scheduled job, not a person
 };
 export const STAFF_ROLES = ['moderator', 'support', 'ops_admin', 'super_admin'];
 
@@ -92,6 +93,7 @@ export const ACTION_LABELS = {
   'property.reject': 'rejected',
   'property.pause': 'paused',
   'property.remove': 'removed',
+  'property.expire': 'expired',
   'user.suspend': 'suspended',
   'user.reactivate': 'reactivated',
 };
