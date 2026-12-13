@@ -38,6 +38,7 @@ export const PROPERTY_STATUS_LABELS = {
   expired: 'Expired',
   sold: 'Sold',
   removed: 'Removed',
+  withdrawn: 'Withdrawn', // the lister closed their account
 };
 
 export const CATEGORY_LABELS = {
@@ -95,6 +96,8 @@ export const ACTION_LABELS = {
   'property.pause': 'paused',
   'property.remove': 'removed',
   'property.expire': 'expired',
+  'property.withdraw': 'withdrew',
+  'user.close': 'closed their account',
   'user.suspend': 'suspended',
   'user.reactivate': 'reactivated',
   'report.actioned': 'took action on reports about',

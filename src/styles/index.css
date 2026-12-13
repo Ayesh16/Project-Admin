@@ -177,6 +177,7 @@ a.stat:hover { border-color: var(--color-teal); }
 .pill--submitted, .pill--under_review { background: var(--color-info-bg); color: #175cd3; }
 .pill--changes_requested, .pill--paused { background: var(--color-warn-bg); color: var(--color-warn); }
 .pill--rejected, .pill--removed, .pill--suspended { background: var(--color-bad-bg); color: var(--color-bad); }
+.pill--withdrawn, .pill--closed { background: #f2f4f7; color: #667085; }
 .pill--private { background: var(--color-navy); color: var(--color-white); font-size: 0.7rem; }
 .pill--report-actioned { background: var(--color-warn-bg); color: var(--color-warn); }
 .pill--report-dismissed { background: #f2f4f7; color: #344054; }

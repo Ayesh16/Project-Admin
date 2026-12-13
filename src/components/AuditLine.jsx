@@ -16,7 +16,8 @@ export default function AuditLine({ entry, showTarget = true }) {
   if (action.startsWith('report.') && metadata.count > 1) verb = verb.replace('reports', `${metadata.count} reports`);
   let target = null;
   if (!showTarget) verb = verb.replace(/ (to|about)$/, '');
-  else {
+  // "closed their account" already names its target: the person themselves.
+  else if (action !== 'user.close') {
     target =
       targetType === 'Property' ? (
         <Link to={`/properties/${targetId}`}>{metadata.reference ?? 'a listing'}</Link>
