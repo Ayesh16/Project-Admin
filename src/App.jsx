@@ -7,6 +7,8 @@ import ModerationPage, { ModerationNext } from './pages/ModerationPage.jsx';
 import PropertiesPage from './pages/PropertiesPage.jsx';
 import ReviewPage from './pages/review/ReviewPage.jsx';
 import UsersPage from './pages/UsersPage.jsx';
+import ReportsPage from './pages/ReportsPage.jsx';
+import ReportCasePage from './pages/ReportCasePage.jsx';
 import AuditPage from './pages/AuditPage.jsx';
 import { PERMISSIONS } from './config/labels.js';
 
@@ -30,6 +32,8 @@ export default function App() {
         <Route path="moderation/next" element={<RequireAuth permission={P.MODERATION_REVIEW}><ModerationNext /></RequireAuth>} />
         <Route path="properties" element={<RequireAuth permission={P.MODERATION_REVIEW}><PropertiesPage /></RequireAuth>} />
         <Route path="properties/:id" element={<RequireAuth permission={P.MODERATION_REVIEW}><ReviewPage /></RequireAuth>} />
+        <Route path="reports" element={<RequireAuth permission={P.REPORT_REVIEW}><ReportsPage /></RequireAuth>} />
+        <Route path="reports/:targetType/:targetId" element={<RequireAuth permission={P.REPORT_REVIEW}><ReportCasePage /></RequireAuth>} />
         <Route path="users" element={<RequireAuth permission={P.USER_VIEW}><UsersPage /></RequireAuth>} />
         <Route path="audit" element={<RequireAuth permission={P.AUDIT_VIEW}><AuditPage /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />

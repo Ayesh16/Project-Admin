@@ -31,7 +31,7 @@ export default function DashboardPage() {
   if (isPending) return <Loading />;
   if (error) return <ErrorState error={error} onRetry={refetch} />;
 
-  const { listings, users, recentActions } = data;
+  const { listings, reports, users, recentActions } = data;
   const s = listings?.byStatus ?? {};
   const waiting = (s.submitted ?? 0) + (s.under_review ?? 0);
 
@@ -68,6 +68,21 @@ export default function DashboardPage() {
               ))}
             </ul>
           </details>
+        </section>
+      )}
+
+      {reports && (
+        <section aria-labelledby="reports-h">
+          <h2 id="reports-h">Reports</h2>
+          <div className="stats">
+            <Stat value={reports.openCases} title="Listings and users reported" to="/reports" tone={reports.openCases ? 'warn' : undefined} />
+            <Stat value={reports.open} title="Open reports" to="/reports" />
+          </div>
+          {reports.oldestOpenSince && (
+            <p className={isOverdue(reports.oldestOpenSince) ? 'alert alert--warn' : 'muted'}>
+              The oldest open report has waited {waitingTime(reports.oldestOpenSince)}. <Link to="/reports">Review reports →</Link>
+            </p>
+          )}
         </section>
       )}
 

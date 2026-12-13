@@ -79,5 +79,29 @@ export function useSetUserStatus() {
   });
 }
 
+// Reports, grouped by what was reported (a listing or a user).
+export const useReports = (params) =>
+  useQuery({ queryKey: ['admin', 'reports', params], queryFn: () => list('/admin/reports', params), refetchInterval: 60_000, ...listOptions });
+
+// targetType in the URL is 'property' or 'user'.
+export const useReportCase = (targetType, targetId) =>
+  useQuery({
+    queryKey: ['admin', 'reports', 'case', targetType, targetId],
+    queryFn: () => api(`/admin/reports/${targetType}/${targetId}`).then((r) => r.data),
+  });
+
+export function useResolveReports(targetType, targetId) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ outcome, note }) =>
+      api(`/admin/reports/${targetType}/${targetId}/resolve`, { method: 'POST', body: { outcome, note } }).then((r) => r.data),
+    // Refresh the case, the lists, the badge count and the history. A 409
+    // (someone else resolved them first) also needs the fresh case.
+    onSettled: () => {
+      for (const key of ['reports', 'stats', 'history', 'audit']) queryClient.invalidateQueries({ queryKey: ['admin', key] });
+    },
+  });
+}
+
 export const useAudit = (params) =>
   useQuery({ queryKey: ['admin', 'audit', params], queryFn: () => list('/admin/audit', params), ...listOptions });

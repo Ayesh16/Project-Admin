@@ -178,6 +178,14 @@ a.stat:hover { border-color: var(--color-teal); }
 .pill--changes_requested, .pill--paused { background: var(--color-warn-bg); color: var(--color-warn); }
 .pill--rejected, .pill--removed, .pill--suspended { background: var(--color-bad-bg); color: var(--color-bad); }
 .pill--private { background: var(--color-navy); color: var(--color-white); font-size: 0.7rem; }
+.pill--report-actioned { background: var(--color-warn-bg); color: var(--color-warn); }
+.pill--report-dismissed { background: #f2f4f7; color: #344054; }
+
+/* ── Reports ────────────────────────────────────────────────────────────── */
+.reasons { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+.reason--urgent { color: var(--color-bad); font-weight: 700; }
+.report-item p { margin: 0 0 4px; }
+.report-item blockquote { margin: 4px 0 8px; padding: 6px 10px; border-left: 3px solid var(--color-border); white-space: pre-wrap; }
 
 /* ── Review screen ──────────────────────────────────────────────────────── */
 .review { display: grid; gap: 20px; }

@@ -6,6 +6,7 @@
 export const PERMISSIONS = {
   ADMIN_PORTAL: 'admin:portal',
   MODERATION_REVIEW: 'moderation:review',
+  REPORT_REVIEW: 'report:review',
   USER_VIEW: 'user:view',
   USER_MANAGE: 'user:manage',
   AUDIT_VIEW: 'audit:view',
@@ -96,6 +97,34 @@ export const ACTION_LABELS = {
   'property.expire': 'expired',
   'user.suspend': 'suspended',
   'user.reactivate': 'reactivated',
+  'report.actioned': 'took action on reports about',
+  'report.dismissed': 'dismissed reports about',
+};
+
+// Reports and complaints (keep the keys in step with estatehub-server/src/config/report.js).
+export const REPORT_REASON_LABELS = {
+  fraud: 'Fraud or scam',
+  wrong_details: 'Wrong details',
+  not_available: 'Sold / not available',
+  duplicate: 'Duplicate',
+  wrong_photos: 'Photos not of this property',
+  offensive: 'Offensive content',
+  spam: 'Spam',
+  abusive: 'Abusive messages',
+  other: 'Something else',
+};
+export const REPORT_STATUS_LABELS = { open: 'Open', actioned: 'Action taken', dismissed: 'Dismissed' };
+export const REPORT_OUTCOMES = {
+  actioned: {
+    label: 'Action taken',
+    tone: 'warn',
+    help: 'You paused or removed the listing, or the account is being dealt with. Reporters are told action was taken (not what).',
+  },
+  dismissed: {
+    label: 'Dismiss',
+    tone: 'neutral',
+    help: 'Nothing breaks the rules. Reporters are told so, and may report again with more information.',
+  },
 };
 
 export const label = (labels, key) => labels[key] ?? key;

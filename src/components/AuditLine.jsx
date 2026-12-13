@@ -13,8 +13,9 @@ export default function AuditLine({ entry, showTarget = true }) {
   // On a listing's own History, the target is obvious, so "requested changes
   // to EH000009" becomes "requested changes".
   let verb = label(ACTION_LABELS, action);
+  if (action.startsWith('report.') && metadata.count > 1) verb = verb.replace('reports', `${metadata.count} reports`);
   let target = null;
-  if (!showTarget) verb = verb.replace(/ to$/, '');
+  if (!showTarget) verb = verb.replace(/ (to|about)$/, '');
   else {
     target =
       targetType === 'Property' ? (
